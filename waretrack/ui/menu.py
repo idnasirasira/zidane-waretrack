@@ -54,5 +54,18 @@ def display_table(title, columns, rows):
     console.print(table)
 
 def show_products(products):
-    display_table("Products", ["SKU", "Name", "Category", "Price", "Minimum Stock", "Is Active"], 
-    [[product.sku, product.name, product.category, product.price, product.minimum_stock, product.is_active] for product in products])
+    display_table(
+        "Products",
+        ["SKU", "Name", "Category", "Price (Rp)", "Minimum", "Active"],
+        [
+            (
+                p.sku,
+                p.name,
+                p.category,
+                f"{p.unit_price:,}",
+                str(p.minimum_stock),
+                "Yes" if p.is_active else "No",
+            )
+            for p in products
+        ],
+)
